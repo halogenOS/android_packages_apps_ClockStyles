@@ -5,7 +5,9 @@ package custom.clockstyles.element
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import custom.clockstyles.periodictable.ClockColors
 import custom.clockstyles.periodictable.ClockReading
@@ -74,6 +76,8 @@ class ElementTilesFaceView(context: Context, colors: ClockColors) :
     private val weight = textPaint(LAYOUT.tileEdge * 0.07f, weight = 400)
     private val alarm = scaledTextPaint(17f, weight = 450)
     private val bounds = RectF()
+    private val minuteTileShape = Path()
+    private val tilt = Matrix()
 
     private var hourTile = ElementContent.EMPTY
     private var minuteTile = ElementContent.EMPTY
@@ -91,10 +95,34 @@ class ElementTilesFaceView(context: Context, colors: ClockColors) :
     }
 
     override fun draw(canvas: Canvas, reading: ClockReading, style: GlassStyle) {
+        canvas.save()
+        canvas.clipOutPath(shapeOf(LAYOUT.minute, minuteTileShape))
         tile(canvas, style, hourTile, LAYOUT.hour)
+        canvas.restore()
         tile(canvas, style, minuteTile, LAYOUT.minute)
         date(canvas, reading, style, LAYOUT.corners.date)
         reading.nextAlarm?.let { nextAlarm(canvas, it, style, LAYOUT.corners.alarm) }
+    }
+
+    /** Sets [bounds] to the untilted square of the tile at [placement]. */
+    private fun setBoundsOf(placement: TilePlacement) {
+        val centre = placement.centre.px
+        val half = LAYOUT.tileEdge.px / 2
+        bounds.set(centre.x - half, centre.y - half, centre.x + half, centre.y + half)
+    }
+
+    private val tileRadius
+        get() = bounds.width() * 0.086f
+
+    /** Sets [shape] to the tilted outline of the tile at [placement] and returns it. */
+    private fun shapeOf(placement: TilePlacement, shape: Path): Path {
+        setBoundsOf(placement)
+        shape.rewind()
+        shape.addRoundRect(bounds, tileRadius, tileRadius, Path.Direction.CW)
+        val centre = placement.centre.px
+        tilt.setRotate(placement.tiltDegrees, centre.x, centre.y)
+        shape.transform(tilt)
+        return shape
     }
 
     private fun tile(
@@ -104,11 +132,10 @@ class ElementTilesFaceView(context: Context, colors: ClockColors) :
         placement: TilePlacement,
     ) {
         val centre = placement.centre.px
-        val half = LAYOUT.tileEdge.px / 2
-        bounds.set(centre.x - half, centre.y - half, centre.x + half, centre.y + half)
+        setBoundsOf(placement)
         canvas.save()
         canvas.rotate(placement.tiltDegrees, centre.x, centre.y)
-        painter.tile(canvas, style, bounds, radius = bounds.width() * 0.086f)
+        painter.tile(canvas, style, bounds, radius = tileRadius)
         listOf(number, symbol, name, weight).forEach { it.color = style.inkOnGlass }
         canvas.drawUpright(content.number, centre.x, number.baselineCentredOn(centre.y), number)
         val inset = bounds.width() * 0.09f
