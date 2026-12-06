@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: Apache-2.0
 
-package custom.clockstyles.periodictable
+package custom.clockstyles.drawn
 
 import android.graphics.Color
 

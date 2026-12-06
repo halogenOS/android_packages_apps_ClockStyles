@@ -8,18 +8,18 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.TypedValue
-import custom.clockstyles.periodictable.ClockColors
-import custom.clockstyles.periodictable.ClockReading
-import custom.clockstyles.periodictable.Element
-import custom.clockstyles.periodictable.FaceArea
-import custom.clockstyles.periodictable.FaceDesign
-import custom.clockstyles.periodictable.FaceView
-import custom.clockstyles.periodictable.GlassStyle
-import custom.clockstyles.periodictable.baselineBelow
-import custom.clockstyles.periodictable.baselineCentredOn
-import custom.clockstyles.periodictable.dp
-import custom.clockstyles.periodictable.tileDepth
-import custom.clockstyles.periodictable.withAlpha
+import custom.clockstyles.drawn.ClockColors
+import custom.clockstyles.drawn.ClockReading
+import custom.clockstyles.drawn.Element
+import custom.clockstyles.drawn.FaceArea
+import custom.clockstyles.drawn.FaceDesign
+import custom.clockstyles.drawn.FaceView
+import custom.clockstyles.drawn.GlassStyle
+import custom.clockstyles.drawn.baselineBelow
+import custom.clockstyles.drawn.baselineCentredOn
+import custom.clockstyles.drawn.dp
+import custom.clockstyles.drawn.tileDepth
+import custom.clockstyles.drawn.withAlpha
 import kotlin.math.min
 
 /**

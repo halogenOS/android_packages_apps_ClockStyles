@@ -6,7 +6,7 @@ package {
 }
 
 android_library {
-    name: "ClockStyles-PeriodicTableLib",
+    name: "ClockStyles-DrawnLib",
     manifest: "AndroidManifest.xml",
 
     srcs: ["src/**/*.kt"],
@@ -29,14 +29,14 @@ android_library {
     },
 }
 
-// A clock style plugin built on ClockStyles-PeriodicTableLib.
+// A clock style plugin built on ClockStyles-DrawnLib.
 java_defaults {
-    name: "ClockStyles-PeriodicTableDefaults",
+    name: "ClockStyles-DrawnDefaults",
     srcs: ["src/**/*.kt"],
     resource_dirs: ["res"],
     use_resource_processor: true,
     libs: ["SystemUIPluginLib"],
-    static_libs: ["ClockStyles-PeriodicTableLib"],
+    static_libs: ["ClockStyles-DrawnLib"],
     kotlincflags: ["-Xjvm-default=all"],
     min_sdk_version: "current",
     system_ext_specific: true,

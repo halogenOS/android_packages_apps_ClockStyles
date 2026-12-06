@@ -4,8 +4,8 @@
 package custom.clockstyles.element
 
 import android.content.res.Resources
-import custom.clockstyles.periodictable.AtomicWeight
-import custom.clockstyles.periodictable.Element
+import custom.clockstyles.drawn.AtomicWeight
+import custom.clockstyles.drawn.Element
 
 /**
  * What one tile or cell shows for an hour or a minute. A number without an element, such as 00,

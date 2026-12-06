@@ -7,6 +7,6 @@ package {
 
 android_app {
     name: "ClockStyles-Element",
-    defaults: ["ClockStyles-PeriodicTableDefaults"],
+    defaults: ["ClockStyles-DrawnDefaults"],
     manifest: "AndroidManifest.xml",
 }

@@ -7,17 +7,17 @@ import android.content.Context
 import com.android.internal.annotations.Keep
 import com.android.systemui.plugins.annotations.Requires
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockProviderPlugin
-import custom.clockstyles.periodictable.ClockColors
-import custom.clockstyles.periodictable.FaceSize
-import custom.clockstyles.periodictable.FaceView
-import custom.clockstyles.periodictable.PeriodicTableClockProvider
-import custom.clockstyles.periodictable.PeriodicTableClockStyle
+import custom.clockstyles.drawn.ClockColors
+import custom.clockstyles.drawn.DrawnClockProvider
+import custom.clockstyles.drawn.DrawnClockStyle
+import custom.clockstyles.drawn.FaceSize
+import custom.clockstyles.drawn.FaceView
 
 /**
  * Hour and minute as the elements with those atomic numbers: two glass tiles on the large face, two
  * cells of one glass row on the small face.
  */
-object ElementClock : PeriodicTableClockStyle {
+object ElementClock : DrawnClockStyle {
     override val clockId = "ELEMENT"
     override val nameRes = R.string.element_clock_name
     override val descriptionRes = R.string.element_clock_description
@@ -32,4 +32,4 @@ object ElementClock : PeriodicTableClockStyle {
 
 @Keep
 @Requires(target = ClockProviderPlugin::class, version = ClockProviderPlugin.VERSION)
-class ElementClockProvider : PeriodicTableClockProvider(ElementClock)
+class ElementClockProvider : DrawnClockProvider(ElementClock)

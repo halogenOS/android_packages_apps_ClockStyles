@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: Apache-2.0
 
-package custom.clockstyles.periodictable
+package custom.clockstyles.drawn
 
 import android.annotation.DrawableRes
 import android.annotation.StringRes
@@ -49,7 +49,7 @@ enum class FaceSize(val viewId: Int) {
  * A clock style built on this library: its id, its name, description and thumbnail in the clock
  * picker, from the resources of the plugin that contains it, and the views that draw its faces.
  */
-interface PeriodicTableClockStyle {
+interface DrawnClockStyle {
     val clockId: String
     @get:StringRes val nameRes: Int
     @get:StringRes val descriptionRes: Int
@@ -62,8 +62,7 @@ interface PeriodicTableClockStyle {
  * The clock provider of a plugin with one [style]. A plugin subclasses it, so that the class has
  * the annotations read by the plugin loader.
  */
-abstract class PeriodicTableClockProvider(private val style: PeriodicTableClockStyle) :
-    ClockProviderPlugin {
+abstract class DrawnClockProvider(private val style: DrawnClockStyle) : ClockProviderPlugin {
     private lateinit var pluginContext: Context
 
     override fun onCreate(hostContext: Context, pluginContext: Context) {
@@ -76,7 +75,7 @@ abstract class PeriodicTableClockProvider(private val style: PeriodicTableClockS
 
     override fun createClock(ctx: Context, settings: ClockSettings): ClockController {
         requireOwnClock(settings)
-        return PeriodicTableClockController(ctx, pluginContext, settings, style)
+        return DrawnClockController(ctx, pluginContext, settings, style)
     }
 
     override fun getClockPickerConfig(settings: ClockSettings): ClockPickerConfig {
@@ -98,11 +97,11 @@ abstract class PeriodicTableClockProvider(private val style: PeriodicTableClockS
 }
 
 /** Reads the time, the date and the next alarm, and shows them on both faces of [style]. */
-class PeriodicTableClockController(
+class DrawnClockController(
     private val hostContext: Context,
     pluginContext: Context,
     settings: ClockSettings,
-    style: PeriodicTableClockStyle,
+    style: DrawnClockStyle,
     private val timeKeeper: TimeKeeper = TimeKeeperImpl(),
 ) : ClockController {
     private var locale: Locale = Locale.getDefault()
@@ -131,12 +130,12 @@ class PeriodicTableClockController(
             }
 
             override fun onTimeFormatChanged(formatKind: TimeFormatKind) {
-                this@PeriodicTableClockController.formatKind = formatKind
+                this@DrawnClockController.formatKind = formatKind
                 refresh()
             }
 
             override fun onLocaleChanged(locale: Locale) {
-                this@PeriodicTableClockController.locale = locale
+                this@DrawnClockController.locale = locale
                 refresh()
             }
 
@@ -163,8 +162,8 @@ class PeriodicTableClockController(
         pw.println("large=${largeClock.faceView.reading}")
     }
 
-    private fun face(style: PeriodicTableClockStyle, pluginContext: Context, size: FaceSize) =
-        PeriodicTableFaceController(
+    private fun face(style: DrawnClockStyle, pluginContext: Context, size: FaceSize) =
+        DrawnFaceController(
             hostContext,
             theme,
             style.createFace(pluginContext, size, theme.toClockColors(hostContext)).apply {
@@ -188,7 +187,7 @@ class PeriodicTableClockController(
 }
 
 /** One face of a clock: [faceView], which shows what [read] returns on every tick. */
-class PeriodicTableFaceController(
+class DrawnFaceController(
     private val hostContext: Context,
     override var theme: ThemeConfig,
     val faceView: FaceView,
@@ -200,9 +199,8 @@ class PeriodicTableFaceController(
 
     override val layout = faceView.createLayout()
 
-    override val clockStyleSlot: ClockStyleSlot? = EmptyDateSlot.takeIf {
-        faceView.design.showsDate
-    }
+    override val clockStyleSlot: ClockStyleSlot? =
+        EmptyDateSlot.takeIf { faceView.design.showsDate }
 
     override val events =
         object : ClockFaceEvents {
@@ -211,7 +209,7 @@ class PeriodicTableFaceController(
             }
 
             override fun onThemeChanged(theme: ThemeConfig) {
-                this@PeriodicTableFaceController.theme = theme
+                this@DrawnFaceController.theme = theme
                 faceView.colors = theme.toClockColors(hostContext)
             }
 

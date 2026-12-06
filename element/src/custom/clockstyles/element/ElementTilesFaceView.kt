@@ -9,21 +9,21 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import custom.clockstyles.periodictable.ClockColors
-import custom.clockstyles.periodictable.ClockReading
-import custom.clockstyles.periodictable.Dp
-import custom.clockstyles.periodictable.DpPoint
-import custom.clockstyles.periodictable.DpRect
-import custom.clockstyles.periodictable.Element
-import custom.clockstyles.periodictable.FaceArea
-import custom.clockstyles.periodictable.FaceDesign
-import custom.clockstyles.periodictable.FaceView
-import custom.clockstyles.periodictable.GlassStyle
-import custom.clockstyles.periodictable.baselineBelow
-import custom.clockstyles.periodictable.baselineCentredOn
-import custom.clockstyles.periodictable.dp
-import custom.clockstyles.periodictable.textHeight
-import custom.clockstyles.periodictable.withAlpha
+import custom.clockstyles.drawn.ClockColors
+import custom.clockstyles.drawn.ClockReading
+import custom.clockstyles.drawn.Dp
+import custom.clockstyles.drawn.DpPoint
+import custom.clockstyles.drawn.DpRect
+import custom.clockstyles.drawn.Element
+import custom.clockstyles.drawn.FaceArea
+import custom.clockstyles.drawn.FaceDesign
+import custom.clockstyles.drawn.FaceView
+import custom.clockstyles.drawn.GlassStyle
+import custom.clockstyles.drawn.baselineBelow
+import custom.clockstyles.drawn.baselineCentredOn
+import custom.clockstyles.drawn.dp
+import custom.clockstyles.drawn.textHeight
+import custom.clockstyles.drawn.withAlpha
 
 /** Where a tile sits: its centre and how far it is tilted, in degrees clockwise. */
 private data class TilePlacement(val centre: DpPoint, val tiltDegrees: Float)

@@ -7,13 +7,13 @@ import android.content.Context
 import com.android.internal.annotations.Keep
 import com.android.systemui.plugins.annotations.Requires
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockProviderPlugin
-import custom.clockstyles.periodictable.ClockColors
-import custom.clockstyles.periodictable.FaceSize
-import custom.clockstyles.periodictable.PeriodicTableClockProvider
-import custom.clockstyles.periodictable.PeriodicTableClockStyle
+import custom.clockstyles.drawn.ClockColors
+import custom.clockstyles.drawn.DrawnClockProvider
+import custom.clockstyles.drawn.DrawnClockStyle
+import custom.clockstyles.drawn.FaceSize
 
 /** Hour and minute as two electrons on the shells around a nucleus that shows the time. */
-object OrbitalClock : PeriodicTableClockStyle {
+object OrbitalClock : DrawnClockStyle {
     override val clockId = "ORBITAL"
     override val nameRes = R.string.orbital_clock_name
     override val descriptionRes = R.string.orbital_clock_description
@@ -25,4 +25,4 @@ object OrbitalClock : PeriodicTableClockStyle {
 
 @Keep
 @Requires(target = ClockProviderPlugin::class, version = ClockProviderPlugin.VERSION)
-class OrbitalClockProvider : PeriodicTableClockProvider(OrbitalClock)
+class OrbitalClockProvider : DrawnClockProvider(OrbitalClock)

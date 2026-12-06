@@ -1,15 +1,15 @@
 -include ../../../../frameworks/base/packages/SystemUI/proguard_kotlin.flags
 
 -keepattributes Signature
--keepclassmembers class custom.clockstyles.periodictable.R$* { public static <fields>; }
+-keepclassmembers class custom.clockstyles.drawn.R$* { public static <fields>; }
 
 # SystemUI calls the clock, its faces and their layouts through plugin interfaces hidden from R8,
 # since SystemUIPluginLib is a compile-only dependency.
--keep class custom.clockstyles.periodictable.PeriodicTableClockProvider { *; }
--keep class custom.clockstyles.periodictable.PeriodicTableClockController { *; }
--keep class custom.clockstyles.periodictable.PeriodicTableClockController$* { *; }
--keep class custom.clockstyles.periodictable.PeriodicTableFaceController { *; }
--keep class custom.clockstyles.periodictable.PeriodicTableFaceController$* { *; }
+-keep class custom.clockstyles.drawn.DrawnClockProvider { *; }
+-keep class custom.clockstyles.drawn.DrawnClockController { *; }
+-keep class custom.clockstyles.drawn.DrawnClockController$* { *; }
+-keep class custom.clockstyles.drawn.DrawnFaceController { *; }
+-keep class custom.clockstyles.drawn.DrawnFaceController$* { *; }
 -keep class com.android.systemui.customization.clocks.view.DefaultClockFaceLayout { *; }
 -keep class com.android.systemui.customization.clocks.view.DefaultClockFaceLayout$* { *; }
 
