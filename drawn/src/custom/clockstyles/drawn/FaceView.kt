@@ -4,6 +4,7 @@
 package custom.clockstyles.drawn
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PointF
@@ -67,6 +68,7 @@ abstract class FaceView(context: Context, val design: FaceDesign, colors: ClockC
     protected val density = resources.displayMetrics.density
     protected val painter = GlassPainter(density)
     private val alarmIcon = AlarmIcon(density)
+    private val clockFont = ClockFontPaints()
     private val weekday by lazy { scaledTextPaint(18f, weight = 400) }
     private val monthDay by lazy { textPaint(46.dp, weight = 300) }
     private val dateRow by lazy {
@@ -103,6 +105,14 @@ abstract class FaceView(context: Context, val design: FaceDesign, colors: ClockC
         }
 
     private var scale = 1f
+
+    // A pick of another clock font changes the font overlay, which reaches the face as a new
+    // configuration.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        clockFont.reload()
+        invalidate()
+    }
 
     /** Prepares what does not change until the next reading, such as names and labels. */
     protected open fun onReading(reading: ClockReading) {}
@@ -245,6 +255,13 @@ abstract class FaceView(context: Context, val design: FaceDesign, colors: ClockC
     /** A paint for text of [size] in the system font with [weight] and tabular figures. */
     protected fun textPaint(size: Dp, weight: Int, align: Paint.Align = Paint.Align.LEFT) =
         textPaint(size.px, weight, align)
+
+    /**
+     * A paint for the time of [size] in the font picked for the lock screen clock, with [weight]
+     * and tabular figures. It follows a new pick without a restart.
+     */
+    protected fun clockTextPaint(size: Dp, weight: Int, align: Paint.Align = Paint.Align.LEFT) =
+        textPaint(size.px, weight, align).also { clockFont.add(it, weight) }
 
     /** A paint for text of [sizeSp] that grows with the font size picked by the user. */
     protected fun scaledTextPaint(

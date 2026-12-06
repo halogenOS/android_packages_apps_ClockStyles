@@ -72,7 +72,7 @@ private constructor(context: Context, private val lines: TimeLines, colors: Cloc
         colors: ClockColors,
     ) : this(context, size.timeLines, colors)
 
-    private val time = textPaint(lines.textSize, weight = 400, Paint.Align.CENTER)
+    private val time = clockTextPaint(lines.textSize, weight = 400, Paint.Align.CENTER)
     private val timeTop = roomAboveTime(context, lines)
 
     override fun draw(canvas: Canvas, reading: ClockReading, style: GlassStyle) {

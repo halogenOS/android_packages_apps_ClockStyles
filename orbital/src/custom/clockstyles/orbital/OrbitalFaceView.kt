@@ -93,8 +93,8 @@ private constructor(context: Context, private val layout: AtomLayout, colors: Cl
     private val time =
         when (val placement = layout.time) {
             is TimePlacement.InNucleus ->
-                textPaint(placement.textSize, weight = 450, Paint.Align.CENTER)
-            is TimePlacement.BesideAtom -> textPaint(placement.textSize, weight = 300)
+                clockTextPaint(placement.textSize, weight = 450, Paint.Align.CENTER)
+            is TimePlacement.BesideAtom -> clockTextPaint(placement.textSize, weight = 300)
         }
     private val alarm = scaledTextPaint(16f, weight = 400)
     private val chip = textPaint(13.dp, weight = 650, Paint.Align.CENTER)
